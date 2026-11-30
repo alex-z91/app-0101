@@ -31,6 +31,16 @@ body{background:var(--adm-bg);color:var(--adm-ink)}
 .order-proof{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:11px;font-size:12px}
 .order-proof a{color:#078d9e;font-weight:700}
 .admin-empty{background:#fff;border:1px dashed #cbdde3;border-radius:15px;padding:35px 18px;text-align:center;color:var(--adm-muted);font-size:13px}
+.admin-search{background:#fff;border:1px solid var(--adm-line);border-radius:15px;padding:16px;margin:0 0 16px}
+.admin-search label{display:block;font-size:12px;font-weight:800;margin-bottom:9px}
+.admin-search-row{display:flex;gap:8px}
+.admin-search-row input{flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid #cfdee3;border-radius:9px;font:500 14px Inter,sans-serif;color:var(--adm-ink);background:#fff}
+.admin-search-row input:focus{outline:2px solid #9dd8df;outline-offset:1px}
+.admin-search-row .admin-btn{min-height:44px}
+.admin-search>small{display:block;margin-top:9px;color:var(--adm-muted);font-size:11px;line-height:1.5}
+.admin-search-result{margin:-3px 2px 13px;color:#526b77;font-size:12px;line-height:1.5}
+.admin-search-result strong{color:var(--adm-ink)}
+
 .admin-note{font-size:11px;color:var(--adm-muted);line-height:1.6;margin:18px 2px}
 /* Confirmação centralizada para ações de remoção */
 .remove-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(8,29,39,.58);backdrop-filter:blur(4px)}
@@ -52,6 +62,10 @@ body{background:var(--adm-bg);color:var(--adm-ink)}
  .admin-head .admin-btn{min-height:42px;padding:0 12px}
  .admin-summary{gap:8px;margin-bottom:13px}
  .admin-stat{padding:13px;border-radius:12px}
+ .admin-search{padding:13px;border-radius:12px}
+ .admin-search-row{flex-wrap:wrap}
+ .admin-search-row input{flex-basis:100%;height:46px}
+ .admin-search-row .admin-btn{flex:1}
  .order-card{padding:14px;border-radius:13px}
  .order-top{gap:8px}
  .order-person strong{font-size:14px}
@@ -72,6 +86,26 @@ body{background:var(--adm-bg);color:var(--adm-ink)}
  <div class="admin-stat"><small>Arrecadação confirmada</small><strong>{{ 'R$ %.2f'|format(paid)|replace('.', ',') }}</strong></div>
  <div class="admin-stat"><small>Solicitações visíveis</small><strong>{{orders|length}}</strong></div>
 </section>
+<form class="admin-search" method="get" action="/admin" role="search">
+ <label for="adminQuery">Pesquisar por número ou nome</label>
+ <div class="admin-search-row">
+  <input id="adminQuery" name="q" value="{{q|default('')|e}}" type="search" maxlength="90" placeholder="Ex.: 07 ou Maria da Silva" autocomplete="off">
+  <button class="admin-btn dark" type="submit">Pesquisar</button>
+  {% if q %}<a class="admin-btn" href="/admin">Limpar</a>{% endif %}
+ </div>
+ <small>Digite um número de 01 a 100 para consultar quem está com ele, ou parte do nome do participante.</small>
+</form>
+{% if q %}
+<div class="admin-search-result">
+ {% if search_number %}
+  {% if orders %}<strong>Número {{'%02d'|format(search_number)}} encontrado.</strong> Confira o status e o participante abaixo.
+  {% else %}<strong>Número {{'%02d'|format(search_number)}} sem reserva ou compra ativa.</strong> Ele está disponível no momento.
+  {% endif %}
+ {% elif orders %}<strong>{{orders|length}} resultado(s)</strong> para “{{q|e}}”.
+ {% else %}<strong>Nenhum participante encontrado</strong> para “{{q|e}}”.
+ {% endif %}
+</div>
+{% endif %}
 <section class="admin-list">
 {% for o in orders %}
 <article class="order-card">
