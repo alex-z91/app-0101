@@ -372,14 +372,39 @@ def logout():
 @admin_only
 def admin():
     now = int(time.time())
+    q = request.args.get('q', '').strip()[:90]
+    search_number = int(q) if q.isdigit() and 1 <= int(q) <= 100 else None
     with conn() as db:
         cleanup(db, now)
-        orders = db.execute('''SELECT id,token,name,phone,numbers,amount,status,created_at,expires_at,receipt_file,receipt_type,receipt_original,confirmed_at,checked_in_at FROM orders WHERE hidden_at IS NULL ORDER BY created_at DESC''').fetchall()
+        select_fields = '''SELECT o.id,o.token,o.name,o.phone,o.numbers,o.amount,o.status,
+            o.created_at,o.expires_at,o.receipt_file,o.receipt_type,o.receipt_original,
+            o.confirmed_at,o.checked_in_at
+            FROM orders o'''
+        if search_number is not None:
+            orders = db.execute(
+                select_fields + ''' JOIN numbers n ON n.order_id=o.id
+                    WHERE n.number=%s AND o.hidden_at IS NULL
+                    ORDER BY o.created_at DESC''',
+                (search_number,)
+            ).fetchall()
+        elif q:
+            orders = db.execute(
+                select_fields + ''' WHERE o.hidden_at IS NULL AND o.name ILIKE %s
+                    ORDER BY o.created_at DESC''',
+                ('%' + q + '%',)
+            ).fetchall()
+        else:
+            orders = db.execute(
+                select_fields + ' WHERE o.hidden_at IS NULL ORDER BY o.created_at DESC'
+            ).fetchall()
         paid_row = db.execute(
             "SELECT COALESCE(SUM(amount),0) AS total FROM orders WHERE status='paid'"
         ).fetchone()
         paid = paid_row['total']
-    return render_template('admin.html', orders=orders, paid=paid/100, csrf=csrf())
+    return render_template(
+        'admin.html', orders=orders, paid=paid/100, csrf=csrf(),
+        q=q, search_number=search_number
+    )
 
 
 @app.get('/admin/receipts/<oid>')
