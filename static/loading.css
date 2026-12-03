@@ -1,0 +1,18 @@
+/* Tela de inicialização da Rifa Solidária — aguarda a primeira resposta válida da API. */
+.app-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:28px;background:radial-gradient(ellipse at 50% 38%,#104b69 0%,#082f4b 44%,#041e32 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+.app-ready .app-loader{opacity:0;visibility:hidden;pointer-events:none}
+.loader-content{width:min(100%,360px);text-align:center;display:flex;align-items:center;flex-direction:column}
+.loader-symbol{width:76px;height:76px;display:grid;place-items:center;position:relative;margin-bottom:27px;border:1px solid #42d9d66b;border-radius:25px;background:linear-gradient(145deg,#ffffff18,#ffffff05);box-shadow:0 12px 55px #00d4d42b}
+.loader-symbol span{font-size:37px;color:#31ded7;line-height:1;animation:loader-heart 1.8s ease-in-out infinite}
+.loader-symbol i{position:absolute;inset:-7px;border:1px solid #42d9d64d;border-radius:29px;animation:loader-orbit 2.8s linear infinite}
+.loader-eyebrow{margin:0 0 13px;color:#70e6e1;font-size:10px;font-weight:800;letter-spacing:.24em}
+.loader-content h1{font-size:clamp(30px,8vw,39px);line-height:1.1;letter-spacing:-.06em;margin:0 0 13px;color:#fff}
+.loader-content h1 em{font-style:normal;color:#39d9d2}
+.loader-message{min-height:22px;margin:0;color:#c2dbe5;font-size:13px;letter-spacing:.01em}
+.loader-track{width:154px;height:3px;margin:27px 0 17px;overflow:hidden;border-radius:20px;background:#ffffff24}
+.loader-track span{display:block;width:42%;height:100%;border-radius:20px;background:#35d8d2;animation:loader-progress 1.45s ease-in-out infinite}
+.loader-content>small{color:#83a8b9;font-size:10px;letter-spacing:.025em}
+@keyframes loader-heart{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.12);opacity:1}}
+@keyframes loader-orbit{to{transform:rotate(360deg)}}
+@keyframes loader-progress{0%{transform:translateX(-120%)}100%{transform:translateX(360%)}}
+@media(prefers-reduced-motion:reduce){.loader-symbol span,.loader-symbol i,.loader-track span{animation:none}.loader-track span{width:100%}.app-loader{transition:none}}
