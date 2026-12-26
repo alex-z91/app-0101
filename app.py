@@ -153,13 +153,19 @@ def verify_csrf():
 
 @app.get('/')
 def home():
+    with conn() as db:
+        winner = db.execute(
+            """SELECT number,participant_name,drawn_at
+               FROM draws ORDER BY id DESC LIMIT 1"""
+        ).fetchone()
     return render_template(
         'index.html',
         pix_key=PIX_KEY,
         pix_name=PIX_NAME,
         whatsapp=WHATSAPP,
         enabled=campaign_is_open(),
-        csrf=csrf()
+        csrf=csrf(),
+        winner=winner
     )
 
 
