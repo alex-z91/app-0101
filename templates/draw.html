@@ -4,70 +4,64 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#072945">
 <title>Sorteio — Rifa Solidária do Riandro</title>
-<link rel="stylesheet" href="/static/style.css">
 <style>
 :root{--navy:#072945;--ink:#103448;--teal:#078d9e;--mint:#dff6f3;--gold:#edb84a;--line:#dce9ed;--muted:#6d8792}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sans-serif}
-.draw-wrap{width:min(100% - 28px,1060px);margin:0 auto;padding:28px 0 48px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.draw-wrap{width:100%;min-height:100vh;margin:0;padding:16px clamp(14px,3vw,40px) 18px;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(100%,1500px);margin:0 auto 12px}
 .brand{display:flex;align-items:center;gap:12px}
-.brand-mark{display:grid;place-items:center;width:45px;height:45px;border-radius:15px;background:var(--navy);color:#fff;font-size:21px;font-weight:900}
+.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--navy);color:#fff;font-size:20px;font-weight:900}
 .eyebrow{color:var(--teal);font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
-.brand h1{margin:4px 0 0;font-size:clamp(18px,3vw,24px);letter-spacing:-.04em}
-.back{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:750;text-decoration:none;font-size:12px}
-.hero{position:relative;overflow:hidden;border-radius:24px;padding:clamp(22px,5vw,46px);background:linear-gradient(125deg,#072945 0%,#0b5267 65%,#078d9e 100%);color:#fff;box-shadow:0 18px 50px #07294520}
-.hero:after{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-135px;border:1px solid #ffffff30;border-radius:50%;box-shadow:0 0 0 30px #ffffff0d,0 0 0 62px #ffffff08}
-.hero-kicker{display:inline-flex;align-items:center;gap:8px;color:#c7f8f0;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
-.hero h2{max-width:640px;margin:13px 0 9px;font-size:clamp(29px,5vw,49px);line-height:1.04;letter-spacing:-.055em}
-.hero p{max-width:590px;margin:0;color:#d7e9ee;font-size:14px;line-height:1.7}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:17px 0}
-.stat{min-height:122px;padding:18px 19px;border:1px solid var(--line);border-radius:16px;background:#fff}
-.stat small{display:block;color:var(--muted);font-size:11px;font-weight:750}
-.stat strong{display:block;margin-top:9px;color:var(--navy);font-size:clamp(22px,3.6vw,31px);letter-spacing:-.05em}
-.stat span{display:block;margin-top:5px;color:#8397a0;font-size:10px}
-.content{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:14px}
-.panel{padding:22px;border:1px solid var(--line);border-radius:18px;background:#fff}
-.panel h3{margin:0;color:var(--navy);font-size:17px;letter-spacing:-.03em}
-.panel-intro{margin:8px 0 19px;color:var(--muted);font-size:12px;line-height:1.65}
-.progress-label{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:11px;font-weight:800}
-.progress{height:10px;overflow:hidden;border-radius:20px;background:#e9f0f2}
-.progress i{display:block;height:100%;width:{{stats.coverage}}%;max-width:100%;border-radius:inherit;background:linear-gradient(90deg,#12a9a0,#8bd5c8)}
-.note{margin:15px 0 0;padding:13px 14px;border-radius:12px;background:#f2f8f9;color:#58717b;font-size:11px;line-height:1.6}
-.status{display:flex;align-items:center;gap:10px;margin:15px 0 0;padding:13px 14px;border-radius:12px;background:#fff7e6;color:#7b5d14;font-size:12px;line-height:1.55}
-.status:before{content:"";width:9px;height:9px;flex:none;border-radius:50%;background:var(--gold)}
-.status.ready{background:#e8f7f2;color:#176d5e}.status.ready:before{background:#1aa786}
-.message{margin-bottom:14px;padding:13px 15px;border-radius:12px;background:#eef6f8;color:#345b68;font-size:12px;line-height:1.5}
-.draw-actions{display:grid;gap:9px;margin-top:14px}
-.draw-action{width:100%;min-height:50px;border:0;border-radius:12px;background:linear-gradient(100deg,#f0bd55,#ffd778);color:#2c3b3e;font:900 13px Inter,system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;box-shadow:0 7px 16px #d2a44030;transition:transform .18s,filter .18s}
-.draw-action:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.03)}
-.draw-action.secondary{background:#e8f6f5;color:#0d6871;box-shadow:none}
-.draw-action:disabled{background:#dce6e9;color:#84959b;box-shadow:none;cursor:not-allowed}
-.draw-stage{position:relative;overflow:hidden;min-height:305px;margin-top:16px;padding:22px;border-radius:18px;background:radial-gradient(circle at 50% 5%,#147b8c,#0b435d 56%,#072945);color:#fff;text-align:center;isolation:isolate}
-.draw-stage:before,.draw-stage:after{content:"";position:absolute;z-index:-1;width:210px;height:210px;border:1px solid #ffffff12;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);transition:transform .5s}
-.draw-stage:after{width:280px;height:280px}
+.brand h1{margin:4px 0 0;font-size:clamp(17px,2.2vw,23px);letter-spacing:-.04em}
+.back{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:10px;background:#e8f6f5;color:#0d6871;font-weight:800;text-decoration:none;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;width:min(100%,1500px);margin:0 auto 12px}
+.stat{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:58px;padding:10px 15px;border:1px solid #dfeaec;border-radius:13px;background:#fff}
+.stat small{display:block;color:var(--muted);font-size:10px;font-weight:750}
+.stat strong{display:block;color:var(--navy);font-size:clamp(16px,2vw,23px);letter-spacing:-.04em;text-align:right}
+.stat span{display:block;margin-top:2px;color:#8397a0;font-size:9px;text-align:right}
+.draw-stage{position:relative;display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;width:min(100%,1500px);min-height:540px;margin:0 auto;padding:clamp(22px,4vh,44px) clamp(16px,3vw,42px) 22px;border-radius:24px;background:radial-gradient(circle at 50% 5%,#147b8c,#0b435d 56%,#072945);color:#fff;text-align:center;isolation:isolate}
+.draw-stage:before,.draw-stage:after{content:"";position:absolute;z-index:-1;width:min(58vh,560px);height:min(58vh,560px);border:1px solid #ffffff12;border-radius:50%;left:50%;top:48%;transform:translate(-50%,-50%);transition:transform .5s}
+.draw-stage:after{width:min(72vh,700px);height:min(72vh,700px)}
 .draw-stage.rolling:before{animation:orbit 2.4s linear infinite}.draw-stage.rolling:after{animation:orbit 3.4s linear infinite reverse}
 @keyframes orbit{to{transform:translate(-50%,-50%) rotate(360deg) scale(1.08)}}
-.stage-top{display:flex;justify-content:center;align-items:center;gap:9px}
+.stage-top{display:flex;justify-content:center;align-items:center;gap:9px;min-height:24px}
 .stage-dot{width:8px;height:8px;border-radius:50%;background:#61f0d5;box-shadow:0 0 13px #61f0d5}
-.stage-label{color:#b8e7eb;font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.stage-label{color:#b8e7eb;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
 .test-badge{display:inline-flex;align-items:center;min-height:23px;padding:0 9px;border-radius:99px;background:#fff0c4;color:#77540d;font-size:9px;font-weight:950;letter-spacing:.1em}
-.stage-ticket{display:grid;place-items:center;width:112px;height:112px;margin:22px auto 13px;border:2px solid #63e7d6;border-radius:28px;background:linear-gradient(145deg,#0b6072,#07364f);box-shadow:0 0 0 9px #69ead51c,0 15px 35px #001d2b65;color:#fff;font-size:43px;font-weight:950;letter-spacing:-.06em;font-variant-numeric:tabular-nums;transition:transform .16s ease,filter .16s ease}
+.stage-ticket{display:grid;place-items:center;width:clamp(122px,19vh,190px);height:clamp(122px,19vh,190px);margin:clamp(18px,3vh,30px) auto 14px;border:2px solid #63e7d6;border-radius:32px;background:linear-gradient(145deg,#0b6072,#07364f);box-shadow:0 0 0 11px #69ead51c,0 20px 50px #001d2b65;color:#fff;font-size:clamp(48px,7vh,78px);font-weight:950;letter-spacing:-.06em;font-variant-numeric:tabular-nums;transition:transform .16s ease,filter .16s ease}
 .draw-stage.rolling .stage-ticket{transform:scale(1.08);filter:brightness(1.2)}
-.stage-name{max-width:100%;overflow-wrap:anywhere;margin:0;color:#fff;font-size:clamp(19px,3vw,27px);font-weight:900;letter-spacing:-.04em}
-.stage-caption{margin:7px 0 0;color:#c0dce3;font-size:11px}
-.stage-progress{width:min(100%,330px);height:5px;margin:19px auto 0;overflow:hidden;border-radius:99px;background:#ffffff21}
+.stage-name{max-width:min(92vw,1050px);overflow-wrap:anywhere;margin:0;color:#fff!important;font-size:clamp(28px,5.5vw,68px);font-weight:950;line-height:1.03;letter-spacing:-.055em;text-shadow:0 5px 22px #001b2a85}
+.stage-caption{min-height:18px;margin:12px 0 0;color:#c0dce3;font-size:clamp(11px,1.2vw,14px)}
+.stage-progress{width:min(100%,430px);height:6px;margin:18px auto 0;overflow:hidden;border-radius:99px;background:#ffffff21}
 .stage-progress i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#69e4d1,#ffd36e)}
 .draw-stage.rolling .stage-progress i{animation:loading 4.5s ease-in-out forwards}
 @keyframes loading{0%{width:4%}65%{width:68%}100%{width:100%}}
-.winner-card{margin-top:17px;padding:20px;border:1px solid #f0dda9;border-radius:15px;background:linear-gradient(140deg,#fff9e9,#fff)}
-.winner-label{color:#a67a20;font-size:10px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
-.winner-name{margin:8px 0 4px;color:var(--navy);font-size:clamp(22px,4vw,32px);font-weight:900;letter-spacing:-.045em}
-.winner-number{color:#59717c;font-size:12px}
-.winner-ticket{display:inline-grid;place-items:center;min-width:62px;height:62px;margin-top:15px;border-radius:17px;background:var(--navy);color:#fff;font-size:23px;font-weight:900}
-.footer{margin:19px 2px 0;color:#8a9ba2;font-size:10px;line-height:1.6;text-align:center}
-@media(max-width:740px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.content{grid-template-columns:1fr}.topbar{align-items:flex-start}}
-@media(max-width:420px){.draw-wrap{width:min(100% - 20px,1060px);padding-top:18px}.stat{min-height:105px;padding:14px}.panel{padding:18px}.hero{border-radius:19px}.draw-stage{min-height:285px;padding:19px}.stage-ticket{width:100px;height:100px;font-size:38px}}
+.draw-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:clamp(22px,4vh,38px) 0 0}
+.draw-action{display:inline-flex;align-items:center;justify-content:center;min-width:clamp(190px,25vw,300px);min-height:50px;padding:0 22px;border:0;border-radius:12px;background:linear-gradient(100deg,#f0bd55,#ffd778);color:#2c3b3e;font:900 13px Inter,system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;box-shadow:0 7px 16px #001d2b38;transition:transform .18s,filter .18s}
+.draw-action:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.04)}
+.draw-action.secondary{background:linear-gradient(110deg,#dff6f3,#c4eeee);color:#0d6871;box-shadow:0 7px 16px #001d2b2b}
+.draw-action:disabled{background:#b8cbd0;color:#61777f;box-shadow:none;cursor:not-allowed}
+.stage-note{max-width:780px;margin:13px auto 0;color:#b9d4dc;font-size:10px;line-height:1.55}
+.message{width:min(100%,800px);margin:0 auto 10px;padding:11px 15px;border-radius:11px;background:#fff7e6;color:#7b5d14;font-size:12px;line-height:1.5;text-align:center}
+.footer{margin:9px 2px 0;color:#8297a0;font-size:9px;line-height:1.5;text-align:center}
+.winner-burst{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:20px;background:#031d2ceF;backdrop-filter:blur(9px);opacity:0;transition:opacity .25s ease}
+.winner-burst.active{opacity:1}
+.burst-card{position:relative;z-index:2;width:min(100%,940px);padding:clamp(24px,5vw,58px);text-align:center;transform:scale(.55);opacity:0}
+.winner-burst.active .burst-card{animation:name-explosion .85s cubic-bezier(.17,.89,.32,1.35) forwards}
+@keyframes name-explosion{0%{transform:scale(.25);opacity:0;filter:blur(18px)}55%{transform:scale(1.13);opacity:1;filter:blur(0)}78%{transform:scale(.96)}100%{transform:scale(1);opacity:1}}
+.burst-kicker{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border:1px solid #ffffff50;border-radius:99px;background:#ffffff12;color:#d1f8f0;font-size:10px;font-weight:950;letter-spacing:.14em}
+.burst-test{background:#fff0c4;color:#77540d;border-color:#fff0c4}
+.burst-title{margin:16px 0 10px;color:#c7f8f0;font-size:clamp(12px,1.6vw,17px);font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.burst-name{margin:0;color:#fff;font-size:clamp(40px,10vw,118px);font-weight:1000;line-height:.96;letter-spacing:-.07em;text-shadow:0 8px 40px #12d7c69c;overflow-wrap:anywhere}
+.burst-number{display:inline-grid;place-items:center;min-width:72px;height:72px;margin-top:20px;padding:0 14px;border:2px solid #63e7d6;border-radius:20px;background:linear-gradient(145deg,#0b6072,#07364f);box-shadow:0 0 0 11px #69ead51c;color:#fff;font-size:29px;font-weight:950;font-variant-numeric:tabular-nums}
+.burst-copy{margin:14px 0 0;color:#d0e7ec;font-size:13px}
+.burst-close{margin-top:25px;min-height:43px;padding:0 18px;border:1px solid #ffffff55;border-radius:10px;background:#ffffff15;color:#fff;font:800 12px Inter,system-ui,sans-serif;cursor:pointer}
+.burst-particle{position:absolute;left:50%;top:50%;z-index:1;width:12px;height:12px;border-radius:3px;background:#55ead9;opacity:0;box-shadow:0 0 18px currentColor}
+.winner-burst.active .burst-particle{animation:burst-pop 1.5s cubic-bezier(.16,.7,.25,1) var(--delay) forwards}
+@keyframes burst-pop{0%{transform:rotate(var(--angle)) translateX(0) scale(.3);opacity:1}100%{transform:rotate(var(--angle)) translateX(var(--distance)) rotate(180deg) scale(1.2);opacity:0}}
+@media(max-width:700px){.draw-wrap{padding:12px 10px 14px}.topbar{margin-bottom:9px}.brand-mark{width:37px;height:37px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:9px}.stat{min-height:51px;padding:8px 10px}.stat small{font-size:9px}.draw-stage{min-height:calc(100vh - 174px);padding:24px 12px 18px;border-radius:18px}.stage-ticket{width:clamp(105px,19vh,150px);height:clamp(105px,19vh,150px);font-size:clamp(42px,7vh,62px)}.stage-name{font-size:clamp(29px,8.5vw,48px)}.draw-actions{width:100%;display:grid;grid-template-columns:1fr;gap:8px;margin-top:22px}.draw-action{width:100%;min-width:0;min-height:48px}.stage-note{font-size:9px}.footer{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -77,62 +71,46 @@ body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sa
  <div class="brand"><div class="brand-mark">R</div><div><div class="eyebrow">Rifa Solidária do Riandro</div><h1>Painel de sorteio</h1></div></div>
  <a class="back" href="/admin">Voltar ao painel</a>
 </header>
-<section class="hero">
- <div class="hero-kicker">◆ Juntos pelo Riandro</div>
- <h2>Chegou a hora de descobrir quem vai correr com o prêmio.</h2>
- <p>Os números confirmados entram na roleta. Cada número vale uma chance. Faça um teste visual antes de iniciar o sorteio oficial.</p>
-</section>
 <section class="stats" aria-label="Estatísticas da rifa">
- <article class="stat"><small>Inscrições confirmadas</small><strong>{{stats.participants}}</strong><span>pedidos com pagamento aprovado</span></article>
- <article class="stat"><small>Números participantes</small><strong>{{stats.entries}} <span style="display:inline;font-size:14px;color:#8499a1">/ 100</span></strong><span>{{stats.remaining}} números sem confirmação</span></article>
- <article class="stat"><small>Arrecadação confirmada</small><strong>R$ {{'%.2f'|format(stats.gross)|replace('.', ',')}}</strong><span>somente pagamentos aprovados</span></article>
- <article class="stat"><small>Cartela preenchida</small><strong>{{stats.coverage}}%</strong><span>por números confirmados</span></article>
+ <article class="stat"><div><small>Inscrições confirmadas</small></div><div><strong>{{stats.participants}}</strong><span>pedidos</span></div></article>
+ <article class="stat"><div><small>Números na roleta</small></div><div><strong>{{stats.entries}} / 100</strong><span>números pagos</span></div></article>
+ <article class="stat"><div><small>Arrecadação confirmada</small></div><div><strong>R$ {{'%.2f'|format(stats.gross)|replace('.', ',')}}</strong><span>pagamentos aprovados</span></div></article>
+ <article class="stat"><div><small>Cartela preenchida</small></div><div><strong>{{stats.coverage}}%</strong><span>números confirmados</span></div></article>
 </section>
-<section class="content">
- <article class="panel">
-  <h3>Roleta dos números</h3>
-  <p class="panel-intro">O nome e o número giram na tela; o número final é escolhido no servidor entre as entradas pagas.</p>
-  <div class="draw-stage" id="drawStage" aria-live="polite">
-   <div class="stage-top"><span class="stage-dot"></span><span class="stage-label" id="stageLabel">SORTEIO DA RIFA SOLIDÁRIA</span><span class="test-badge" id="testBadge" hidden>TESTE · NÃO REGISTRADO</span></div>
-   <div class="stage-ticket" id="stageTicket">--</div>
-   <h3 class="stage-name" id="stageName">Pronto para começar</h3>
-   <p class="stage-caption" id="stageCaption">Clique em “Testar animação” para ver a roleta.</p>
-   <div class="stage-progress" id="stageProgress" hidden><i></i></div>
-  </div>
+{% if message %}<div class="message" role="status">{{message|e}}</div>{% endif %}
+<section class="draw-stage" id="drawStage" aria-live="polite">
+ <div class="stage-top"><span class="stage-dot"></span><span class="stage-label" id="stageLabel">{% if previous %}RESULTADO OFICIAL REGISTRADO{% else %}SORTEIO DA RIFA SOLIDÁRIA{% endif %}</span><span class="test-badge" id="testBadge" hidden>TESTE · NÃO REGISTRADO</span></div>
+ <div class="stage-ticket" id="stageTicket">{% if previous %}{{'%02d'|format(previous.number)}}{% else %}--{% endif %}</div>
+ <h2 class="stage-name" id="stageName">{% if previous %}{{previous.participant_name|e}}{% else %}Pronto para começar{% endif %}</h2>
+ <p class="stage-caption" id="stageCaption">{% if previous %}Número sorteado entre {{previous.total_entries}} números pagos. Resultado salvo no histórico.{% else %}Clique em “Testar animação” para ver a roleta antes do sorteio oficial.{% endif %}</p>
+ <div class="stage-progress" id="stageProgress" hidden><i></i></div>
+ <div class="draw-actions">
+  <button class="draw-action secondary" id="testDraw" type="button"{% if stats.entries == 0 %} disabled{% endif %}>Testar animação</button>
   {% if previous %}
-  <div class="winner-card">
-   <div class="winner-label">Resultado oficial registrado</div>
-   <div class="winner-name">{{previous.participant_name|e}}</div>
-   <div class="winner-number">Número sorteado entre {{previous.total_entries}} números pagos.</div>
-   <div class="winner-ticket">{{'%02d'|format(previous.number)}}</div>
-  </div>
-  {% endif %}
-  <p class="note">O modo de teste é só uma prévia visual. Ele não salva resultado nem altera a lista de participantes.</p>
- </article>
- <article class="panel">
-  <h3>Controle do sorteio</h3>
-  <p class="panel-intro">Teste a animação à vontade. O resultado oficial só será gravado ao clicar em “Sortear oficialmente”.</p>
-  {% if message %}<div class="message" role="status">{{message|e}}</div>{% endif %}
-  {% if stats.entries == 0 %}
-   <div class="status">Ainda não há números pagos para participar.</div>
-   <div class="draw-actions"><button class="draw-action secondary" type="button" disabled>Sem entradas para testar</button></div>
+   <button class="draw-action" id="officialDraw" type="button" disabled>Sorteio oficial já realizado</button>
+  {% elif not draw_enabled %}
+   <button class="draw-action" id="officialDraw" type="button" disabled>Sorteio oficial bloqueado</button>
+  {% elif stats.entries == 0 %}
+   <button class="draw-action" id="officialDraw" type="button" disabled>Sem números elegíveis</button>
   {% else %}
-   <div class="status ready">{{stats.entries}} números pagos estão na roleta.</div>
-   <div class="draw-actions">
-    <button class="draw-action secondary" id="testDraw" type="button">Testar animação</button>
-    {% if previous %}
-     <button class="draw-action" type="button" disabled>Sorteio oficial já realizado</button>
-    {% elif not draw_enabled %}
-     <button class="draw-action" type="button" disabled>Sorteio oficial bloqueado</button>
-    {% else %}
-     <button class="draw-action" id="officialDraw" type="button">Sortear oficialmente</button>
-    {% endif %}
-   </div>
+   <button class="draw-action" id="officialDraw" type="button">Sortear oficialmente</button>
   {% endif %}
- </article>
+ </div>
+ <p class="stage-note">A prévia é apenas visual e não registra um resultado. No sorteio oficial, cada número pago tem uma chance igual e o resultado fica salvo no sistema.</p>
 </section>
-<p class="footer">Área administrativa · A rifa é do Riandro. Cada número pago recebe uma chance.</p>
+<p class="footer">Área administrativa · Rifa Solidária do Riandro</p>
 </main>
+<div class="winner-burst" id="winnerBurst" hidden>
+ <div id="burstParticles" aria-hidden="true"></div>
+ <div class="burst-card">
+  <div class="burst-kicker" id="burstKicker">GANHADOR OFICIAL</div>
+  <div class="burst-title">O número da sorte é</div>
+  <h2 class="burst-name" id="burstName"></h2>
+  <div class="burst-number" id="burstNumber"></div>
+  <p class="burst-copy" id="burstCopy"></p>
+  <button class="burst-close" id="closeBurst" type="button">Fechar resultado</button>
+ </div>
+</div>
 <script>
 (()=>{
  const entrants={{entrants|tojson}};
@@ -146,10 +124,49 @@ body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sa
  const progress=document.getElementById('stageProgress');
  const testButton=document.getElementById('testDraw');
  const officialButton=document.getElementById('officialDraw');
+ const burst=document.getElementById('winnerBurst');
+ const burstName=document.getElementById('burstName');
+ const burstNumber=document.getElementById('burstNumber');
+ const burstCopy=document.getElementById('burstCopy');
+ const burstKicker=document.getElementById('burstKicker');
+ const closeBurst=document.getElementById('closeBurst');
  let busy=false;
+ let demoTimer=null;
  const two=n=>String(n).padStart(2,'0');
  function frame(entry){nameEl.textContent=entry.name;ticketEl.textContent=two(entry.number)}
  function setBusy(value){busy=value;if(testButton)testButton.disabled=value;if(officialButton)officialButton.disabled=value}
+ function buildParticles(){
+   const holder=document.getElementById('burstParticles');
+   holder.replaceChildren();
+   for(let i=0;i<24;i++){
+     const piece=document.createElement('i');
+     piece.className='burst-particle';
+     piece.style.setProperty('--angle',(i*15)+'deg');
+     piece.style.setProperty('--distance',(130+(i%6)*33)+'px');
+     piece.style.setProperty('--delay',(i%5)*.025+'s');
+     if(i%3===0){piece.style.background='#ffd36e';piece.style.color='#ffd36e'}
+     else if(i%3===1){piece.style.background='#55ead9';piece.style.color='#55ead9'}
+     else{piece.style.background='#fff';piece.style.color='#fff'}
+     holder.appendChild(piece);
+   }
+ }
+ function openBurst(entry,isTest,total){
+   burstName.textContent=entry.name;
+   burstNumber.textContent=two(entry.number);
+   burstKicker.textContent=isTest?'TESTE · NÃO REGISTRADO':'GANHADOR OFICIAL';
+   burstKicker.classList.toggle('burst-test',isTest);
+   burstCopy.textContent=isTest?'Prévia visual. Este nome e número não foram gravados.':'Resultado oficial entre '+total+' números pagos. Resultado salvo no sistema.';
+   closeBurst.textContent=isTest?'Fechar prévia':'Fechar resultado';
+   buildParticles();
+   burst.hidden=false;
+   requestAnimationFrame(()=>burst.classList.add('active'));
+ }
+ function closeCelebration(){
+   if(demoTimer){clearTimeout(demoTimer);demoTimer=null}
+   burst.classList.remove('active');
+   window.setTimeout(()=>{burst.hidden=true},250);
+   if(busy){setBusy(false);stage.classList.remove('rolling');progress.hidden=true}
+ }
  function roll(done){
    let started=performance.now();
    function tick(){
@@ -169,10 +186,12 @@ body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sa
    frame(sample);
    badge.hidden=false;
    labelEl.textContent='PRÉVIA DA ANIMAÇÃO';
-   captionEl.textContent='Esse resultado é apenas uma simulação. Nada foi salvo.';
+   captionEl.textContent='Simulação concluída. Nada foi salvo.';
    stage.classList.remove('rolling');
    progress.hidden=true;
    setBusy(false);
+   openBurst(sample,true,entrants.length);
+   demoTimer=window.setTimeout(closeCelebration,6500);
  }
  if(testButton)testButton.addEventListener('click',()=>{
    if(busy||!entrants.length)return;
@@ -204,7 +223,7 @@ body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sa
        setBusy(false);
        if(officialButton){officialButton.textContent='Sorteio oficial concluído';officialButton.disabled=true}
        if(testButton)testButton.disabled=true;
-       window.setTimeout(()=>window.location.reload(),3500);
+       openBurst({name:result.name,number:result.number},false,result.total_entries);
      }catch(error){
        stage.classList.remove('rolling');
        progress.hidden=true;
@@ -214,6 +233,8 @@ body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sa
      }
    });
  });
+ if(closeBurst)closeBurst.addEventListener('click',closeCelebration);
+ burst.addEventListener('click',event=>{if(event.target===burst&&burstKicker.classList.contains('burst-test'))closeCelebration()});
 })();
 </script>
 </body>
