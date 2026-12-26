@@ -547,7 +547,6 @@ def draw_page(message=None):
     return render_template(
         'draw.html', stats=stats, draw_enabled=DRAW_ENABLED,
         previous=previous, message=message, csrf=csrf(), entrants=entrants,
-        preview_enabled=request.args.get('preview') == '1'
     )
 
 
