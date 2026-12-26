@@ -46,15 +46,15 @@ body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sa
 .stage-note{max-width:780px;margin:13px auto 0;color:#b9d4dc;font-size:10px;line-height:1.55}
 .message{width:min(100%,800px);margin:0 auto 10px;padding:11px 15px;border-radius:11px;background:#fff7e6;color:#7b5d14;font-size:12px;line-height:1.5;text-align:center}
 .footer{margin:9px 2px 0;color:#8297a0;font-size:9px;line-height:1.5;text-align:center}
-.winner-burst{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:20px;background:#031d2ceF;backdrop-filter:blur(9px);opacity:0;transition:opacity .25s ease}
+.winner-burst{position:fixed;inset:0;z-index:1000;width:100vw;height:100vh;display:grid;place-items:center;overflow:hidden;padding:20px;background:#031d2cef;backdrop-filter:blur(9px);opacity:0;transition:opacity .25s ease}
 .winner-burst.active{opacity:1}
-.burst-card{position:relative;z-index:2;width:min(100%,940px);padding:clamp(24px,5vw,58px);text-align:center;transform:scale(.55);opacity:0}
+.burst-card{position:relative;z-index:2;width:min(100%,900px);max-width:calc(100vw - 40px);margin:auto;padding:clamp(24px,5vw,58px);text-align:center;transform:scale(.55);opacity:0;justify-self:center}
 .winner-burst.active .burst-card{animation:name-explosion .85s cubic-bezier(.17,.89,.32,1.35) forwards}
 @keyframes name-explosion{0%{transform:scale(.25);opacity:0;filter:blur(18px)}55%{transform:scale(1.13);opacity:1;filter:blur(0)}78%{transform:scale(.96)}100%{transform:scale(1);opacity:1}}
 .burst-kicker{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border:1px solid #ffffff50;border-radius:99px;background:#ffffff12;color:#d1f8f0;font-size:10px;font-weight:950;letter-spacing:.14em}
 .burst-test{background:#fff0c4;color:#77540d;border-color:#fff0c4}
 .burst-title{margin:16px 0 10px;color:#c7f8f0;font-size:clamp(12px,1.6vw,17px);font-weight:900;letter-spacing:.16em;text-transform:uppercase}
-.burst-name{margin:0;color:#fff;font-size:clamp(40px,10vw,118px);font-weight:1000;line-height:.96;letter-spacing:-.07em;text-shadow:0 8px 40px #12d7c69c;overflow-wrap:anywhere}
+.burst-name{width:100%;max-width:100%;margin:0;color:#fff;font-size:clamp(34px,8vw,104px);font-weight:1000;line-height:.96;letter-spacing:-.07em;text-align:center;text-shadow:0 8px 40px #12d7c69c;overflow-wrap:anywhere;word-break:normal}
 .burst-number{display:inline-grid;place-items:center;min-width:72px;height:72px;margin-top:20px;padding:0 14px;border:2px solid #63e7d6;border-radius:20px;background:linear-gradient(145deg,#0b6072,#07364f);box-shadow:0 0 0 11px #69ead51c;color:#fff;font-size:29px;font-weight:950;font-variant-numeric:tabular-nums}
 .burst-copy{margin:14px 0 0;color:#d0e7ec;font-size:13px}
 .burst-close{margin-top:25px;min-height:43px;padding:0 18px;border:1px solid #ffffff55;border-radius:10px;background:#ffffff15;color:#fff;font:800 12px Inter,system-ui,sans-serif;cursor:pointer}
@@ -85,7 +85,7 @@ body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sa
  <p class="stage-caption" id="stageCaption">{% if previous %}Número sorteado entre {{previous.total_entries}} números pagos. Resultado salvo no histórico.{% else %}Clique em “Testar animação” para ver a roleta antes do sorteio oficial.{% endif %}</p>
  <div class="stage-progress" id="stageProgress" hidden><i></i></div>
  <div class="draw-actions">
-  <button class="draw-action secondary" id="testDraw" type="button"{% if stats.entries == 0 %} disabled{% endif %}>Testar animação</button>
+  {% if preview_enabled %}<button class="draw-action secondary" id="testDraw" type="button"{% if stats.entries == 0 %} disabled{% endif %}>Testar animação</button>{% endif %}
   {% if previous %}
    <button class="draw-action" id="officialDraw" type="button" disabled>Sorteio oficial já realizado</button>
   {% elif not draw_enabled %}
@@ -96,7 +96,7 @@ body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sa
    <button class="draw-action" id="officialDraw" type="button">Sortear oficialmente</button>
   {% endif %}
  </div>
- <p class="stage-note">A prévia é apenas visual e não registra um resultado. No sorteio oficial, cada número pago tem uma chance igual e o resultado fica salvo no sistema.</p>
+ <p class="stage-note">No sorteio oficial, cada número pago tem a mesma chance e o resultado fica salvo no sistema.</p>
 </section>
 <p class="footer">Área administrativa · Rifa Solidária do Riandro</p>
 </main>
