@@ -26,7 +26,7 @@ body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sa
 .stat small{display:block;color:var(--muted);font-size:11px;font-weight:750}
 .stat strong{display:block;margin-top:9px;color:var(--navy);font-size:clamp(22px,3.6vw,31px);letter-spacing:-.05em}
 .stat span{display:block;margin-top:5px;color:#8397a0;font-size:10px}
-.content{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:14px}
+.content{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:14px}
 .panel{padding:22px;border:1px solid var(--line);border-radius:18px;background:#fff}
 .panel h3{margin:0;color:var(--navy);font-size:17px;letter-spacing:-.03em}
 .panel-intro{margin:8px 0 19px;color:var(--muted);font-size:12px;line-height:1.65}
@@ -34,20 +34,41 @@ body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sa
 .progress{height:10px;overflow:hidden;border-radius:20px;background:#e9f0f2}
 .progress i{display:block;height:100%;width:{{stats.coverage}}%;max-width:100%;border-radius:inherit;background:linear-gradient(90deg,#12a9a0,#8bd5c8)}
 .note{margin:15px 0 0;padding:13px 14px;border-radius:12px;background:#f2f8f9;color:#58717b;font-size:11px;line-height:1.6}
-.status{display:flex;align-items:center;gap:10px;margin:17px 0 0;padding:13px 14px;border-radius:12px;background:#fff7e6;color:#7b5d14;font-size:12px;line-height:1.55}
+.status{display:flex;align-items:center;gap:10px;margin:15px 0 0;padding:13px 14px;border-radius:12px;background:#fff7e6;color:#7b5d14;font-size:12px;line-height:1.55}
 .status:before{content:"";width:9px;height:9px;flex:none;border-radius:50%;background:var(--gold)}
 .status.ready{background:#e8f7f2;color:#176d5e}.status.ready:before{background:#1aa786}
 .message{margin-bottom:14px;padding:13px 15px;border-radius:12px;background:#eef6f8;color:#345b68;font-size:12px;line-height:1.5}
-.draw-action{width:100%;min-height:52px;margin-top:18px;border:0;border-radius:12px;background:linear-gradient(100deg,#f0bd55,#ffd778);color:#2c3b3e;font:900 13px Inter,system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;box-shadow:0 7px 16px #d2a44030}
+.draw-actions{display:grid;gap:9px;margin-top:14px}
+.draw-action{width:100%;min-height:50px;border:0;border-radius:12px;background:linear-gradient(100deg,#f0bd55,#ffd778);color:#2c3b3e;font:900 13px Inter,system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;box-shadow:0 7px 16px #d2a44030;transition:transform .18s,filter .18s}
+.draw-action:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.03)}
+.draw-action.secondary{background:#e8f6f5;color:#0d6871;box-shadow:none}
 .draw-action:disabled{background:#dce6e9;color:#84959b;box-shadow:none;cursor:not-allowed}
-.winner{margin-top:18px;padding:20px;border:1px solid #f0dda9;border-radius:15px;background:linear-gradient(140deg,#fff9e9,#fff)}
+.draw-stage{position:relative;overflow:hidden;min-height:305px;margin-top:16px;padding:22px;border-radius:18px;background:radial-gradient(circle at 50% 5%,#147b8c,#0b435d 56%,#072945);color:#fff;text-align:center;isolation:isolate}
+.draw-stage:before,.draw-stage:after{content:"";position:absolute;z-index:-1;width:210px;height:210px;border:1px solid #ffffff12;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);transition:transform .5s}
+.draw-stage:after{width:280px;height:280px}
+.draw-stage.rolling:before{animation:orbit 2.4s linear infinite}.draw-stage.rolling:after{animation:orbit 3.4s linear infinite reverse}
+@keyframes orbit{to{transform:translate(-50%,-50%) rotate(360deg) scale(1.08)}}
+.stage-top{display:flex;justify-content:center;align-items:center;gap:9px}
+.stage-dot{width:8px;height:8px;border-radius:50%;background:#61f0d5;box-shadow:0 0 13px #61f0d5}
+.stage-label{color:#b8e7eb;font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.test-badge{display:inline-flex;align-items:center;min-height:23px;padding:0 9px;border-radius:99px;background:#fff0c4;color:#77540d;font-size:9px;font-weight:950;letter-spacing:.1em}
+.stage-ticket{display:grid;place-items:center;width:112px;height:112px;margin:22px auto 13px;border:2px solid #63e7d6;border-radius:28px;background:linear-gradient(145deg,#0b6072,#07364f);box-shadow:0 0 0 9px #69ead51c,0 15px 35px #001d2b65;color:#fff;font-size:43px;font-weight:950;letter-spacing:-.06em;font-variant-numeric:tabular-nums;transition:transform .16s ease,filter .16s ease}
+.draw-stage.rolling .stage-ticket{transform:scale(1.08);filter:brightness(1.2)}
+.stage-name{max-width:100%;overflow-wrap:anywhere;margin:0;color:#fff;font-size:clamp(19px,3vw,27px);font-weight:900;letter-spacing:-.04em}
+.stage-caption{margin:7px 0 0;color:#c0dce3;font-size:11px}
+.stage-progress{width:min(100%,330px);height:5px;margin:19px auto 0;overflow:hidden;border-radius:99px;background:#ffffff21}
+.stage-progress i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#69e4d1,#ffd36e)}
+.draw-stage.rolling .stage-progress i{animation:loading 4.5s ease-in-out forwards}
+@keyframes loading{0%{width:4%}65%{width:68%}100%{width:100%}}
+.winner-card{margin-top:17px;padding:20px;border:1px solid #f0dda9;border-radius:15px;background:linear-gradient(140deg,#fff9e9,#fff)}
 .winner-label{color:#a67a20;font-size:10px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
 .winner-name{margin:8px 0 4px;color:var(--navy);font-size:clamp(22px,4vw,32px);font-weight:900;letter-spacing:-.045em}
 .winner-number{color:#59717c;font-size:12px}
-.ticket{display:inline-grid;place-items:center;min-width:62px;height:62px;margin-top:15px;border-radius:17px;background:var(--navy);color:#fff;font-size:23px;font-weight:900}
+.winner-ticket{display:inline-grid;place-items:center;min-width:62px;height:62px;margin-top:15px;border-radius:17px;background:var(--navy);color:#fff;font-size:23px;font-weight:900}
 .footer{margin:19px 2px 0;color:#8a9ba2;font-size:10px;line-height:1.6;text-align:center}
 @media(max-width:740px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.content{grid-template-columns:1fr}.topbar{align-items:flex-start}}
-@media(max-width:420px){.draw-wrap{width:min(100% - 20px,1060px);padding-top:18px}.stat{min-height:105px;padding:14px}.panel{padding:18px}.hero{border-radius:19px}}
+@media(max-width:420px){.draw-wrap{width:min(100% - 20px,1060px);padding-top:18px}.stat{min-height:105px;padding:14px}.panel{padding:18px}.hero{border-radius:19px}.draw-stage{min-height:285px;padding:19px}.stage-ticket{width:100px;height:100px;font-size:38px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -58,8 +79,8 @@ body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sa
 </header>
 <section class="hero">
  <div class="hero-kicker">◆ Juntos pelo Riandro</div>
- <h2>Um passo a mais rumo à cadeira de corrida.</h2>
- <p>Acompanhe os números pagos e prepare o sorteio do tênis Actvitta Speed Carbon. Cada número confirmado participa com uma chance.</p>
+ <h2>Chegou a hora de descobrir quem vai correr com o prêmio.</h2>
+ <p>Os números confirmados entram na roleta. Cada número vale uma chance. Faça um teste visual antes de iniciar o sorteio oficial.</p>
 </section>
 <section class="stats" aria-label="Estatísticas da rifa">
  <article class="stat"><small>Inscrições confirmadas</small><strong>{{stats.participants}}</strong><span>pedidos com pagamento aprovado</span></article>
@@ -69,43 +90,131 @@ body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sa
 </section>
 <section class="content">
  <article class="panel">
-  <h3>Conferência da cartela</h3>
-  <p class="panel-intro">O sorteio considera somente números vinculados a pagamentos confirmados. Cada número pago tem o mesmo peso.</p>
-  <div class="progress-label"><span>Números com pagamento confirmado</span><span>{{stats.entries}} de 100</span></div>
-  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{stats.coverage}}"><i></i></div>
-  <p class="note">A lista de participantes e números pode ser baixada em CSV no painel administrativo. O sorteio não exibe telefone dos participantes.</p>
+  <h3>Roleta dos números</h3>
+  <p class="panel-intro">O nome e o número giram na tela; o número final é escolhido no servidor entre as entradas pagas.</p>
+  <div class="draw-stage" id="drawStage" aria-live="polite">
+   <div class="stage-top"><span class="stage-dot"></span><span class="stage-label" id="stageLabel">SORTEIO DA RIFA SOLIDÁRIA</span><span class="test-badge" id="testBadge" hidden>TESTE · NÃO REGISTRADO</span></div>
+   <div class="stage-ticket" id="stageTicket">--</div>
+   <h3 class="stage-name" id="stageName">Pronto para começar</h3>
+   <p class="stage-caption" id="stageCaption">Clique em “Testar animação” para ver a roleta.</p>
+   <div class="stage-progress" id="stageProgress" hidden><i></i></div>
+  </div>
   {% if previous %}
-  <div class="winner">
-   <div class="winner-label">Resultado registrado</div>
+  <div class="winner-card">
+   <div class="winner-label">Resultado oficial registrado</div>
    <div class="winner-name">{{previous.participant_name|e}}</div>
    <div class="winner-number">Número sorteado entre {{previous.total_entries}} números pagos.</div>
-   <div class="ticket">{{'%02d'|format(previous.number)}}</div>
+   <div class="winner-ticket">{{'%02d'|format(previous.number)}}</div>
   </div>
   {% endif %}
+  <p class="note">O modo de teste é só uma prévia visual. Ele não salva resultado nem altera a lista de participantes.</p>
  </article>
  <article class="panel">
-  <h3>Sorteio</h3>
-  <p class="panel-intro">O resultado será gravado no sistema junto com o número escolhido e a quantidade de números elegíveis. O sorteio pode ser realizado uma única vez.</p>
+  <h3>Controle do sorteio</h3>
+  <p class="panel-intro">Teste a animação à vontade. O resultado oficial só será gravado ao clicar em “Sortear oficialmente”.</p>
   {% if message %}<div class="message" role="status">{{message|e}}</div>{% endif %}
-  {% if previous %}
-   <div class="status ready">Sorteio concluído. O resultado está salvo no histórico.</div>
-   <button class="draw-action" type="button" disabled>Sorteio já realizado</button>
-  {% elif not draw_enabled %}
-   <div class="status">Sorteio bloqueado até a liberação da campanha.</div>
-   <button class="draw-action" type="button" disabled>Aguardando liberação</button>
-  {% elif stats.entries == 0 %}
+  {% if stats.entries == 0 %}
    <div class="status">Ainda não há números pagos para participar.</div>
-   <button class="draw-action" type="button" disabled>Sem números elegíveis</button>
+   <div class="draw-actions"><button class="draw-action secondary" type="button" disabled>Sem entradas para testar</button></div>
   {% else %}
-   <div class="status ready">Pronto para sortear {{stats.entries}} números pagos.</div>
-   <form method="post" action="/admin/draw" onsubmit="return confirm('Confirmar o sorteio único entre os {{stats.entries}} números pagos? O resultado será registrado e não poderá ser substituído.');">
-    <input type="hidden" name="csrf" value="{{csrf}}">
-    <button class="draw-action" type="submit">Sortear ganhador</button>
-   </form>
+   <div class="status ready">{{stats.entries}} números pagos estão na roleta.</div>
+   <div class="draw-actions">
+    <button class="draw-action secondary" id="testDraw" type="button">Testar animação</button>
+    {% if previous %}
+     <button class="draw-action" type="button" disabled>Sorteio oficial já realizado</button>
+    {% elif not draw_enabled %}
+     <button class="draw-action" type="button" disabled>Sorteio oficial bloqueado</button>
+    {% else %}
+     <button class="draw-action" id="officialDraw" type="button">Sortear oficialmente</button>
+    {% endif %}
+   </div>
   {% endif %}
  </article>
 </section>
-<p class="footer">Ação disponível somente para administração autenticada · Rifa Solidária do Riandro</p>
+<p class="footer">Área administrativa · A rifa é do Riandro. Cada número pago recebe uma chance.</p>
 </main>
+<script>
+(()=>{
+ const entrants={{entrants|tojson}};
+ const csrfToken={{csrf|tojson}};
+ const stage=document.getElementById('drawStage');
+ const nameEl=document.getElementById('stageName');
+ const ticketEl=document.getElementById('stageTicket');
+ const captionEl=document.getElementById('stageCaption');
+ const labelEl=document.getElementById('stageLabel');
+ const badge=document.getElementById('testBadge');
+ const progress=document.getElementById('stageProgress');
+ const testButton=document.getElementById('testDraw');
+ const officialButton=document.getElementById('officialDraw');
+ let busy=false;
+ const two=n=>String(n).padStart(2,'0');
+ function frame(entry){nameEl.textContent=entry.name;ticketEl.textContent=two(entry.number)}
+ function setBusy(value){busy=value;if(testButton)testButton.disabled=value;if(officialButton)officialButton.disabled=value}
+ function roll(done){
+   let started=performance.now();
+   function tick(){
+     const entry=entrants[Math.floor(Math.random()*entrants.length)];
+     frame(entry);
+     const elapsed=performance.now()-started;
+     if(elapsed>=4500){done();return}
+     const delay=elapsed>2900?Math.min(170,55+(elapsed-2900)/9):55;
+     window.setTimeout(tick,delay);
+   }
+   stage.classList.add('rolling');
+   progress.hidden=false;
+   tick();
+ }
+ function finishPreview(){
+   const sample=entrants[Math.floor(Math.random()*entrants.length)];
+   frame(sample);
+   badge.hidden=false;
+   labelEl.textContent='PRÉVIA DA ANIMAÇÃO';
+   captionEl.textContent='Esse resultado é apenas uma simulação. Nada foi salvo.';
+   stage.classList.remove('rolling');
+   progress.hidden=true;
+   setBusy(false);
+ }
+ if(testButton)testButton.addEventListener('click',()=>{
+   if(busy||!entrants.length)return;
+   badge.hidden=false;
+   labelEl.textContent='MODO TESTE';
+   captionEl.textContent='A roleta está passando pelos números pagos…';
+   setBusy(true);
+   roll(finishPreview);
+ });
+ if(officialButton)officialButton.addEventListener('click',()=>{
+   if(busy||!entrants.length)return;
+   const accepted=window.confirm('Iniciar o sorteio oficial entre '+entrants.length+' números pagos? O resultado será salvo e não poderá ser repetido.');
+   if(!accepted)return;
+   badge.hidden=true;
+   labelEl.textContent='SORTEIO OFICIAL';
+   captionEl.textContent='Boa sorte! A roleta está em movimento…';
+   setBusy(true);
+   roll(async()=>{
+     captionEl.textContent='Confirmando o resultado oficial…';
+     try{
+       const response=await fetch('/admin/draw',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-Token':csrfToken},body:'{}'});
+       const result=await response.json();
+       if(!response.ok||!result.success)throw new Error(result.error||'Não foi possível registrar o sorteio.');
+       frame({name:result.name,number:result.number});
+       labelEl.textContent='GANHADOR OFICIAL';
+       captionEl.textContent='Número '+two(result.number)+' entre '+result.total_entries+' números pagos. Resultado salvo no sistema.';
+       stage.classList.remove('rolling');
+       progress.hidden=true;
+       setBusy(false);
+       if(officialButton){officialButton.textContent='Sorteio oficial concluído';officialButton.disabled=true}
+       if(testButton)testButton.disabled=true;
+       window.setTimeout(()=>window.location.reload(),3500);
+     }catch(error){
+       stage.classList.remove('rolling');
+       progress.hidden=true;
+       labelEl.textContent='NÃO FOI POSSÍVEL CONCLUIR';
+       captionEl.textContent=error.message;
+       setBusy(false);
+     }
+   });
+ });
+})();
+</script>
 </body>
 </html>
