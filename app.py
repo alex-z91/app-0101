@@ -523,25 +523,30 @@ def draw_page(message=None):
             """SELECT COUNT(*) AS count, COALESCE(SUM(amount),0) AS total
                FROM orders WHERE status='paid' AND hidden_at IS NULL"""
         ).fetchone()
-        entries = db.execute(
-            """SELECT COUNT(*) AS count
+        eligible = db.execute(
+            """SELECT n.number,o.name AS participant_name
                FROM numbers n JOIN orders o ON o.id=n.order_id
-               WHERE o.status='paid' AND o.hidden_at IS NULL"""
-        ).fetchone()
+               WHERE o.status='paid' AND o.hidden_at IS NULL
+               ORDER BY n.number"""
+        ).fetchall()
         previous = db.execute(
             """SELECT number,participant_name,drawn_at,total_entries
                FROM draws ORDER BY id DESC LIMIT 1"""
         ).fetchone()
     stats = {
         'participants': participants['count'],
-        'entries': entries['count'],
+        'entries': len(eligible),
         'gross': participants['total'] / 100,
-        'coverage': entries['count'],
-        'remaining': max(0, 100 - entries['count'])
+        'coverage': len(eligible),
+        'remaining': max(0, 100 - len(eligible))
     }
+    entrants = [
+        {'number': int(row['number']), 'name': row['participant_name']}
+        for row in eligible
+    ]
     return render_template(
         'draw.html', stats=stats, draw_enabled=DRAW_ENABLED,
-        previous=previous, message=message, csrf=csrf()
+        previous=previous, message=message, csrf=csrf(), entrants=entrants
     )
 
 
@@ -555,15 +560,18 @@ def draw_dashboard():
 @admin_only
 def run_draw():
     verify_csrf()
+    wants_json = request.is_json or request.accept_mimetypes.best == 'application/json'
     if not DRAW_ENABLED:
-        return draw_page('O sorteio ainda está bloqueado. Ative DRAW_ENABLED após a validação da campanha.')
+        error = 'O sorteio ainda está bloqueado. Ative DRAW_ENABLED após a validação da campanha.'
+        return (jsonify(success=False, error=error), 403) if wants_json else draw_page(error)
 
-    message = None
+    winner = None
+    error = None
     with conn() as db:
         db.execute('LOCK TABLE draws IN EXCLUSIVE MODE')
         previous = db.execute('SELECT id FROM draws LIMIT 1').fetchone()
         if previous:
-            message = 'O sorteio já foi realizado. O resultado registrado não pode ser substituído.'
+            error = 'O sorteio já foi realizado. O resultado registrado não pode ser substituído.'
         else:
             entries = db.execute(
                 """SELECT n.number,o.id AS order_id,o.name AS participant_name
@@ -572,7 +580,7 @@ def run_draw():
                    ORDER BY n.number"""
             ).fetchall()
             if not entries:
-                message = 'Não há números com pagamento confirmado para sortear.'
+                error = 'Não há números com pagamento confirmado para sortear.'
             else:
                 winner = secrets.choice(entries)
                 db.execute(
@@ -581,8 +589,17 @@ def run_draw():
                     (int(time.time()), winner['number'], winner['order_id'],
                      winner['participant_name'], len(entries))
                 )
-                message = 'Sorteio realizado e resultado registrado.'
-    return draw_page(message)
+
+    if winner:
+        if wants_json:
+            return jsonify(
+                success=True,
+                number=int(winner['number']),
+                name=winner['participant_name'],
+                total_entries=len(entries)
+            ), 201
+        return draw_page('Sorteio realizado e resultado registrado.')
+    return (jsonify(success=False, error=error), 409) if wants_json else draw_page(error)
 
 
 @app.get('/admin/participants.csv')
