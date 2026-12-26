@@ -158,4 +158,12 @@
 .draw-clock{display:flex;gap:7px}.draw-clock span{display:grid;place-items:center;min-width:49px;padding:7px 8px;border:1px solid #ffffff1c;border-radius:9px;background:#ffffff0b}
 .draw-clock b{color:#fff;font-size:19px;font-variant-numeric:tabular-nums;line-height:1.1}.draw-clock small{margin-top:3px;color:#b8d0d9;font-size:8px;text-transform:uppercase;letter-spacing:.08em}
 .draw-countdown-done{color:#c9fff2;font-size:13px;font-weight:800}
-@media(max-width:540px){.draw-countdown{align-items:flex-start;flex-direction:column;gap:12px;padding:13px}.draw-countdown-info{display:grid;grid-template-columns:1fr auto;align-items:center;width:100%;column-gap:8px}.draw-countdown-kicker{grid-column:1/-1}.draw-countdown-info strong{font-size:15px}.draw-countdown-info small{margin:0;text-align:right}.draw-clock{width:100%;gap:6px}.draw-clock span{flex:1;min-width:0}.draw-clock b{font-size:18px}}
+@media(max-width:540px){.draw-countdown{display:flex;align-items:center;justify-content:space-between;gap:26px;width:100%;max-width:700px;margin-top:26px;padding:20px 22px;border:1px solid #ffffff35;border-radius:18px;background:#ffffff10;backdrop-filter:blur(8px)}
+.draw-countdown-info{min-width:165px}.draw-countdown-kicker{display:flex;align-items:center;gap:8px;color:#9af1e9;font-size:10px;font-weight:900;letter-spacing:.14em}
+.draw-countdown-kicker i{width:7px;height:7px;border-radius:50%;background:#55ead9;box-shadow:0 0 10px #55ead9}
+.draw-countdown-info strong{display:block;margin-top:8px;color:#fff;font-size:21px;letter-spacing:-.035em}
+.draw-countdown-info small{display:block;margin-top:5px;color:#bad5de;font-size:11px}
+.draw-clock{display:flex;gap:9px}.draw-clock span{display:grid;place-items:center;min-width:64px;min-height:68px;padding:10px 11px;border:1px solid #ffffff25;border-radius:12px;background:#ffffff0b}
+.draw-clock b{color:#fff;font-size:27px;font-variant-numeric:tabular-nums;line-height:1.1}.draw-clock small{margin-top:5px;color:#b8d0d9;font-size:9px;text-transform:uppercase;letter-spacing:.08em}
+.draw-countdown-done{color:#c9fff2;font-size:16px;font-weight:850}
+@media(max-width:540px){.draw-countdown{align-items:flex-start;flex-direction:column;gap:15px;padding:16px}.draw-countdown-info{display:grid;grid-template-columns:1fr auto;align-items:center;width:100%;column-gap:8px}.draw-countdown-kicker{grid-column:1/-1}.draw-countdown-info strong{font-size:18px}.draw-countdown-info small{margin:0;text-align:right}.draw-clock{width:100%;gap:7px}.draw-clock span{flex:1;min-width:0;min-height:62px;padding:8px 4px}.draw-clock b{font-size:24px}.draw-clock small{font-size:8px}}
