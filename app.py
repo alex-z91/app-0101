@@ -1,5 +1,5 @@
-import os, uuid, secrets, time
-from io import BytesIO
+import os, uuid, secrets, time, csv
+from io import BytesIO, StringIO
 from functools import wraps
 
 import psycopg
@@ -489,6 +489,34 @@ def checkin_order(oid):
             db.execute('UPDATE orders SET checked_in_at=%s WHERE id=%s', (now, oid))
             db.execute('INSERT INTO audit(ts,order_id,action) VALUES(%s,%s,%s)', (now, oid, 'checkin'))
     return redirect(url_for('admin'))
+
+
+@app.get('/admin/participants.csv')
+@admin_only
+def export_participants():
+    with conn() as db:
+        orders = db.execute(
+            """SELECT name,numbers,amount FROM orders
+               WHERE status='paid' AND hidden_at IS NULL
+               ORDER BY created_at, name"""
+        ).fetchall()
+
+    output = StringIO(newline='')
+    writer = csv.writer(output)
+    writer.writerow(['Nome', 'Números', 'Valor confirmado (R$)'])
+    for order in orders:
+        name = str(order['name'] or '')
+        if name.lstrip().startswith(('=', '+', '-', '@', '\t', '\r')):
+            name = "'" + name
+        writer.writerow([name, order['numbers'], f"{order['amount'] / 100:.2f}"])
+
+    data = BytesIO(('\ufeff' + output.getvalue()).encode('utf-8'))
+    return send_file(
+        data,
+        mimetype='text/csv; charset=utf-8',
+        as_attachment=True,
+        download_name='concorrentes-rifa-solidaria.csv'
+    )
 
 if __name__ == '__main__':
     app.run(debug=False)
