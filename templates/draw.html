@@ -29,7 +29,7 @@ body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sa
 .stage-top{display:flex;justify-content:center;align-items:center;gap:9px;min-height:24px}
 .stage-dot{width:8px;height:8px;border-radius:50%;background:#61f0d5;box-shadow:0 0 13px #61f0d5}
 .stage-label{color:#b8e7eb;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
-.test-badge{display:inline-flex;align-items:center;min-height:23px;padding:0 9px;border-radius:99px;background:#fff0c4;color:#77540d;font-size:9px;font-weight:950;letter-spacing:.1em}
+
 .stage-ticket{display:grid;place-items:center;width:clamp(122px,19vh,190px);height:clamp(122px,19vh,190px);margin:clamp(18px,3vh,30px) auto 14px;border:2px solid #63e7d6;border-radius:32px;background:linear-gradient(145deg,#0b6072,#07364f);box-shadow:0 0 0 11px #69ead51c,0 20px 50px #001d2b65;color:#fff;font-size:clamp(48px,7vh,78px);font-weight:950;letter-spacing:-.06em;font-variant-numeric:tabular-nums;transition:transform .16s ease,filter .16s ease}
 .draw-stage.rolling .stage-ticket{transform:scale(1.08);filter:brightness(1.2)}
 .stage-name{max-width:min(92vw,1050px);overflow-wrap:anywhere;margin:0;color:#fff!important;font-size:clamp(28px,5.5vw,68px);font-weight:950;line-height:1.03;letter-spacing:-.055em;text-shadow:0 5px 22px #001b2a85}
@@ -52,7 +52,7 @@ body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sa
 .winner-burst.active .burst-card{animation:name-explosion .85s cubic-bezier(.17,.89,.32,1.35) forwards}
 @keyframes name-explosion{0%{transform:scale(.25);opacity:0;filter:blur(18px)}55%{transform:scale(1.13);opacity:1;filter:blur(0)}78%{transform:scale(.96)}100%{transform:scale(1);opacity:1}}
 .burst-kicker{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border:1px solid #ffffff50;border-radius:99px;background:#ffffff12;color:#d1f8f0;font-size:10px;font-weight:950;letter-spacing:.14em}
-.burst-test{background:#fff0c4;color:#77540d;border-color:#fff0c4}
+
 .burst-title{margin:16px 0 10px;color:#c7f8f0;font-size:clamp(12px,1.6vw,17px);font-weight:900;letter-spacing:.16em;text-transform:uppercase}
 .burst-name{width:100%;max-width:100%;margin:0;color:#fff;font-size:clamp(34px,8vw,104px);font-weight:1000;line-height:.96;letter-spacing:-.07em;text-align:center;text-shadow:0 8px 40px #12d7c69c;overflow-wrap:anywhere;word-break:normal}
 .burst-number{display:inline-grid;place-items:center;min-width:72px;height:72px;margin-top:20px;padding:0 14px;border:2px solid #63e7d6;border-radius:20px;background:linear-gradient(145deg,#0b6072,#07364f);box-shadow:0 0 0 11px #69ead51c;color:#fff;font-size:29px;font-weight:950;font-variant-numeric:tabular-nums}
@@ -79,13 +79,13 @@ body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sa
 </section>
 {% if message %}<div class="message" role="status">{{message|e}}</div>{% endif %}
 <section class="draw-stage" id="drawStage" aria-live="polite">
- <div class="stage-top"><span class="stage-dot"></span><span class="stage-label" id="stageLabel">{% if previous %}RESULTADO OFICIAL REGISTRADO{% else %}SORTEIO DA RIFA SOLIDÁRIA{% endif %}</span><span class="test-badge" id="testBadge" hidden>TESTE · NÃO REGISTRADO</span></div>
+ <div class="stage-top"><span class="stage-dot"></span><span class="stage-label" id="stageLabel">{% if previous %}RESULTADO OFICIAL REGISTRADO{% else %}SORTEIO DA RIFA SOLIDÁRIA{% endif %}</span></div>
  <div class="stage-ticket" id="stageTicket">{% if previous %}{{'%02d'|format(previous.number)}}{% else %}--{% endif %}</div>
  <h2 class="stage-name" id="stageName">{% if previous %}{{previous.participant_name|e}}{% else %}Pronto para começar{% endif %}</h2>
- <p class="stage-caption" id="stageCaption">{% if previous %}Número sorteado entre {{previous.total_entries}} números pagos. Resultado salvo no histórico.{% else %}Clique em “Testar animação” para ver a roleta antes do sorteio oficial.{% endif %}</p>
+ <p class="stage-caption" id="stageCaption">{% if previous %}Número sorteado entre {{previous.total_entries}} números pagos. Resultado salvo no histórico.{% else %}A roleta está pronta para sortear os números confirmados.{% endif %}</p>
  <div class="stage-progress" id="stageProgress" hidden><i></i></div>
  <div class="draw-actions">
-  {% if preview_enabled %}<button class="draw-action secondary" id="testDraw" type="button"{% if stats.entries == 0 %} disabled{% endif %}>Testar animação</button>{% endif %}
+  
   {% if previous %}
    <button class="draw-action" id="officialDraw" type="button" disabled>Sorteio oficial já realizado</button>
   {% elif not draw_enabled %}
@@ -96,14 +96,14 @@ body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sa
    <button class="draw-action" id="officialDraw" type="button">Sortear oficialmente</button>
   {% endif %}
  </div>
- <p class="stage-note">No sorteio oficial, cada número pago tem a mesma chance e o resultado fica salvo no sistema.</p>
+ <p class="stage-note">Cada número pago tem a mesma chance. O resultado oficial fica salvo no sistema.</p>
 </section>
 <p class="footer">Área administrativa · Rifa Solidária do Riandro</p>
 </main>
 <div class="winner-burst" id="winnerBurst" hidden>
  <div id="burstParticles" aria-hidden="true"></div>
  <div class="burst-card">
-  <div class="burst-kicker" id="burstKicker">GANHADOR OFICIAL</div>
+  <div class="burst-kicker">GANHADOR OFICIAL</div>
   <div class="burst-title">O número da sorte é</div>
   <h2 class="burst-name" id="burstName"></h2>
   <div class="burst-number" id="burstNumber"></div>
@@ -120,21 +120,17 @@ body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sa
  const ticketEl=document.getElementById('stageTicket');
  const captionEl=document.getElementById('stageCaption');
  const labelEl=document.getElementById('stageLabel');
- const badge=document.getElementById('testBadge');
  const progress=document.getElementById('stageProgress');
- const testButton=document.getElementById('testDraw');
  const officialButton=document.getElementById('officialDraw');
  const burst=document.getElementById('winnerBurst');
  const burstName=document.getElementById('burstName');
  const burstNumber=document.getElementById('burstNumber');
  const burstCopy=document.getElementById('burstCopy');
- const burstKicker=document.getElementById('burstKicker');
  const closeBurst=document.getElementById('closeBurst');
  let busy=false;
- let demoTimer=null;
  const two=n=>String(n).padStart(2,'0');
  function frame(entry){nameEl.textContent=entry.name;ticketEl.textContent=two(entry.number)}
- function setBusy(value){busy=value;if(testButton)testButton.disabled=value;if(officialButton)officialButton.disabled=value}
+ function setBusy(value){busy=value;if(officialButton)officialButton.disabled=value}
  function buildParticles(){
    const holder=document.getElementById('burstParticles');
    holder.replaceChildren();
@@ -150,22 +146,17 @@ body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sa
      holder.appendChild(piece);
    }
  }
- function openBurst(entry,isTest,total){
+ function openBurst(entry,total){
    burstName.textContent=entry.name;
    burstNumber.textContent=two(entry.number);
-   burstKicker.textContent=isTest?'TESTE · NÃO REGISTRADO':'GANHADOR OFICIAL';
-   burstKicker.classList.toggle('burst-test',isTest);
-   burstCopy.textContent=isTest?'Prévia visual. Este nome e número não foram gravados.':'Resultado oficial entre '+total+' números pagos. Resultado salvo no sistema.';
-   closeBurst.textContent=isTest?'Fechar prévia':'Fechar resultado';
+   burstCopy.textContent='Resultado oficial entre '+total+' números pagos. Resultado salvo no sistema.';
    buildParticles();
    burst.hidden=false;
    requestAnimationFrame(()=>burst.classList.add('active'));
  }
  function closeCelebration(){
-   if(demoTimer){clearTimeout(demoTimer);demoTimer=null}
    burst.classList.remove('active');
    window.setTimeout(()=>{burst.hidden=true},250);
-   if(busy){setBusy(false);stage.classList.remove('rolling');progress.hidden=true}
  }
  function roll(done){
    let started=performance.now();
@@ -181,31 +172,10 @@ body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sa
    progress.hidden=false;
    tick();
  }
- function finishPreview(){
-   const sample=entrants[Math.floor(Math.random()*entrants.length)];
-   frame(sample);
-   badge.hidden=false;
-   labelEl.textContent='PRÉVIA DA ANIMAÇÃO';
-   captionEl.textContent='Simulação concluída. Nada foi salvo.';
-   stage.classList.remove('rolling');
-   progress.hidden=true;
-   setBusy(false);
-   openBurst(sample,true,entrants.length);
-   demoTimer=window.setTimeout(closeCelebration,6500);
- }
- if(testButton)testButton.addEventListener('click',()=>{
-   if(busy||!entrants.length)return;
-   badge.hidden=false;
-   labelEl.textContent='MODO TESTE';
-   captionEl.textContent='A roleta está passando pelos números pagos…';
-   setBusy(true);
-   roll(finishPreview);
- });
- if(officialButton)officialButton.addEventListener('click',()=>{
+ if(officialButton&&!officialButton.disabled)officialButton.addEventListener('click',()=>{
    if(busy||!entrants.length)return;
    const accepted=window.confirm('Iniciar o sorteio oficial entre '+entrants.length+' números pagos? O resultado será salvo e não poderá ser repetido.');
    if(!accepted)return;
-   badge.hidden=true;
    labelEl.textContent='SORTEIO OFICIAL';
    captionEl.textContent='Boa sorte! A roleta está em movimento…';
    setBusy(true);
@@ -221,9 +191,9 @@ body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sa
        stage.classList.remove('rolling');
        progress.hidden=true;
        setBusy(false);
-       if(officialButton){officialButton.textContent='Sorteio oficial concluído';officialButton.disabled=true}
-       if(testButton)testButton.disabled=true;
-       openBurst({name:result.name,number:result.number},false,result.total_entries);
+       officialButton.textContent='Sorteio oficial concluído';
+       officialButton.disabled=true;
+       openBurst({name:result.name,number:result.number},result.total_entries);
      }catch(error){
        stage.classList.remove('rolling');
        progress.hidden=true;
@@ -234,7 +204,7 @@ body{margin:0;background:#f3f7f8;color:var(--ink);font-family:Inter,system-ui,sa
    });
  });
  if(closeBurst)closeBurst.addEventListener('click',closeCelebration);
- burst.addEventListener('click',event=>{if(event.target===burst&&burstKicker.classList.contains('burst-test'))closeCelebration()});
+ burst.addEventListener('click',event=>{if(event.target===burst)closeCelebration()});
 })();
 </script>
 </body>
