@@ -1,4 +1,5 @@
 import os, uuid, secrets, time, csv
+from datetime import datetime
 from io import BytesIO, StringIO
 from functools import wraps
 
@@ -23,11 +24,23 @@ app.config.update(
 
 CAMPAIGN_ENABLED = os.environ.get('CAMPAIGN_ENABLED', '0') == '1'
 DRAW_ENABLED = os.environ.get('DRAW_ENABLED', '0') == '1'
+CAMPAIGN_CLOSE_AT = os.environ.get('CAMPAIGN_CLOSE_AT', '').strip()
 WHATSAPP = ''.join(x for x in os.environ.get('MOTHER_WHATSAPP', '') if x.isdigit())
 PIX_KEY = os.environ.get('PIX_KEY', '91984535023')
 PIX_NAME = os.environ.get('PIX_NAME', 'Edna Magalhães Uchoa')
 ADMIN_HASH = os.environ.get('ADMIN_PASSWORD_HASH', '')
 RESERVATION_SECONDS = 15 * 60
+
+
+def campaign_is_open():
+    if not CAMPAIGN_ENABLED:
+        return False
+    if not CAMPAIGN_CLOSE_AT:
+        return True
+    try:
+        return time.time() < datetime.fromisoformat(CAMPAIGN_CLOSE_AT).timestamp()
+    except (ValueError, OverflowError):
+        return False
 
 
 def conn():
@@ -145,7 +158,7 @@ def home():
         pix_key=PIX_KEY,
         pix_name=PIX_NAME,
         whatsapp=WHATSAPP,
-        enabled=CAMPAIGN_ENABLED,
+        enabled=campaign_is_open(),
         csrf=csrf()
     )
 
@@ -163,14 +176,14 @@ def status():
             numbers={str(r['number']): r['status'] for r in rows},
             sold=sold,
             occupied=len(rows),
-            enabled=CAMPAIGN_ENABLED
+            enabled=campaign_is_open()
         )
 
 
 @app.post('/api/orders')
 def create_order():
     verify_csrf()
-    if not CAMPAIGN_ENABLED:
+    if not campaign_is_open():
         return jsonify(error='Campanha em modo de demonstração. Reservas e pagamentos não estão habilitados.'), 403
 
     payload = request.get_json(silent=True) or {}
