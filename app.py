@@ -158,6 +158,20 @@ def home():
             """SELECT number,participant_name,drawn_at
                FROM draws ORDER BY id DESC LIMIT 1"""
         ).fetchone()
+        totals = db.execute(
+            """SELECT COUNT(*) AS participants, COALESCE(SUM(amount),0) AS gross
+               FROM orders WHERE status='paid' AND hidden_at IS NULL"""
+        ).fetchone()
+        entries = db.execute(
+            """SELECT COUNT(*) AS count
+               FROM numbers n JOIN orders o ON o.id=n.order_id
+               WHERE o.status='paid' AND o.hidden_at IS NULL"""
+        ).fetchone()
+    stats = {
+        'participants': totals['participants'],
+        'entries': entries['count'],
+        'gross': totals['gross']
+    }
     return render_template(
         'index.html',
         pix_key=PIX_KEY,
@@ -165,7 +179,8 @@ def home():
         whatsapp=WHATSAPP,
         enabled=campaign_is_open(),
         csrf=csrf(),
-        winner=winner
+        winner=winner,
+        stats=stats
     )
 
 
